@@ -199,6 +199,13 @@ button:active {
   color: var(--note);
 }
 
+/* all nine of this digit are on the board */
+.digit.done,
+.noting .digit.done {
+  color: #777;
+  text-decoration: line-through;
+}
+
 .erase {
   font-size: min(18cqh, 4.5cqw);
 }

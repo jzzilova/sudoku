@@ -146,8 +146,16 @@ function renderGame(): void {
     board.append(cell);
   });
 
+  // a digit is used up once all nine of its cells on the board hold it
+  const counts = new Array<number>(10).fill(0);
+  for (const value of game.values) counts[value]! += 1;
+
   const pad = el("div", noteMode ? "pad noting" : "pad");
-  for (let d = 1; d <= 9; d++) pad.append(button("digit", String(d), () => write(d)));
+  for (let d = 1; d <= 9; d++) {
+    const key = button("digit", String(d), () => write(d));
+    key.classList.toggle("done", counts[d] === 9);
+    pad.append(key);
+  }
   pad.append(button("erase", "Smazat", () => write(0)));
 
   const notes = iconButton("notes", "Poznámky", () => {
