@@ -199,11 +199,17 @@ button:active {
   color: var(--note);
 }
 
-/* all nine of this digit are on the board */
+/* all nine of this digit are on the board: grey digit, red line across the whole button */
 .digit.done,
 .noting .digit.done {
   color: #777;
-  text-decoration: line-through;
+  background-image: linear-gradient(
+    to top right,
+    transparent calc(50% - 3px),
+    var(--red) calc(50% - 3px),
+    var(--red) calc(50% + 3px),
+    transparent calc(50% + 3px)
+  );
 }
 
 .erase {
